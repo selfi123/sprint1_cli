@@ -1,14 +1,14 @@
 import argparse
 import sys
 from gradebook import (
-    GradebookError,
-    TraineeRecord,
+    Gradebookerror,
+    Traineerec,
     fetch,
     list_records,
     load,
-    load_file,
+    parse_file,
     save,
-    summarise,
+    calculating,
 )
 
 STATE_FILE="gradebook_state.json"
@@ -39,18 +39,18 @@ def main() -> int:
         records=load(STATE_FILE)
 
         if args.command=="load":
-            records=load_file(args.path)
+            records=parse_file(args.path)
             save(records, STATE_FILE)
             print(f"loaded {len(records)} records")
         elif args.command=="add":
-            records.append(TraineeRecord(args.name, args.score))
+            records.append(Traineerec(args.name, args.score))
             save(records, STATE_FILE)
             print(f"added {args.name}")
         elif args.command=="list":
             for rec in list_records(records, passing_only=args.passing):
                 print(rec)
         elif args.command=="report":
-            print(summarise(records))
+            print(calculating(records))
         elif args.command=="fetch":
             print(fetch(args.id))
         elif args.command=="save":
@@ -62,7 +62,7 @@ def main() -> int:
             print(f"restored {len(records)} records")
 
         return 0
-    except GradebookError as err:
+    except Gradebookerror as err:
         print(f"error: {err}", file=sys.stderr)
         return 1
 

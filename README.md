@@ -31,9 +31,3 @@ python cli.py save backup.json
 python cli.py load-state backup.json
 ```
 
-## Quality Checks
-
-```bash
-mypy gradebook/ cli.py
-pytest -v --cov=gradebook --cov-report=term-missing
-```
