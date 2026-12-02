@@ -4,3 +4,10 @@ __pycache__/
 env/
 .venv
 .env
+
+.mypy_cache/
+.pytest_cache/
+.coverage
+.ruff_cache
+__pycache__
+

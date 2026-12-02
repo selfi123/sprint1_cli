@@ -16,6 +16,7 @@ STATE_FILE="gradebook_state.json"
 
 def build_parser() -> argparse.ArgumentParser:
     parser=argparse.ArgumentParser(prog="gradebook")
+
     sub=parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("load").add_argument("path")

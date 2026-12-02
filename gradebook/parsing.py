@@ -26,6 +26,6 @@ def parse_file(path: str) -> list[Traineerec]:
             continue
         try:
             records.append(parse_line(line))
-        except RecursionError:
-            logger.warning("skiping bad line : %s")
+        except Recordformaterror as err:
+            logger.warning("Skipping bad line: %s", err)
     return records

@@ -1,7 +1,36 @@
 [
   {
+    "name": "Alice",
+    "score": 92,
+    "tags": [
+      "python"
+    ]
+  },
+  {
+    "name": "Bob",
+    "score": 78,
+    "tags": [
+      "sql"
+    ]
+  },
+  {
+    "name": "Charlie",
+    "score": 55,
+    "tags": []
+  },
+  {
+    "name": "Diana",
+    "score": 85,
+    "tags": []
+  },
+  {
     "name": "abel",
-    "score": 67,
+    "score": 88,
+    "tags": []
+  },
+  {
+    "name": "sabu",
+    "score": 12,
     "tags": []
   }
 ]
